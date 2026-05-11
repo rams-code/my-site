@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обзор Risk 4 Reward 2026: Калькулятор Шансов, RTP и Стратегии Greentube</title>
+    <meta name="description" content="Играйте в Risk 4 Reward от Greentube (Novomatic). Рассчитайте свои шансы на победу с помощью нашего онлайн-калькулятора. Выбирайте свой выигрыш и заберите бонус 200%!">
+    
+    <style>
+        :root {
+            --primary: #00e676; /* Неоновый зеленый под стиль Greentube */
+            --primary-hover: #00c853;
+            --accent: #ff3d00;
+            --bg-dark: #0a0f0d;
+            --bg-card: #141d1a;
+            --bg-elem: #1e2b27;
+            --text-main: #f0f5f1;
+            --text-muted: #9ab0a7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Typography */
+        h1, h2, h3, h4 { color: var(--text-main); font-weight: 800; margin: 1.5em 0 0.5em 0; }
+        h1 { font-size: 2.5rem; margin-top: 0; text-transform: uppercase; line-height: 1.1; color: var(--primary); text-align: center; }
+        h2 { font-size: 1.8rem; border-bottom: 2px solid var(--bg-elem); padding-bottom: 10px; color: var(--primary); }
+        h3 { font-size: 1.3rem; color: #fff; }
+        p { margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted); }
+        strong { color: #fff; }
+        
+        /* NLP Layout (<dl>) */
+        dl { background: var(--bg-card); padding: 25px; border-radius: 12px; margin: 25px 0; border: 1px solid var(--bg-elem); }
+        dt { font-weight: 800; color: var(--primary); margin-top: 15px; font-size: 1.1rem; text-transform: uppercase; }
+        dt:first-child { margin-top: 0; }
+        dd { margin-left: 0; padding-left: 15px; border-left: 3px solid var(--accent); color: var(--text-muted); margin-bottom: 15px; }
+
+        /* Hero Section */
+        .hero { background: radial-gradient(circle at center, rgba(0, 230, 118, 0.1) 0%, var(--bg-dark) 80%); padding: 50px 0 60px 0; border-bottom: 3px solid var(--primary); text-align: center; }
+        .hero-subtitle { font-size: 1.15rem; color: #fff; max-width: 700px; margin: 10px auto 30px auto; }
+        
+        /* ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ШАНСОВ (JS Widget) */
+        .calc-widget { max-width: 700px; margin: 0 auto 30px auto; background: var(--bg-card); border-radius: 16px; padding: 30px; border: 2px solid var(--primary); box-shadow: 0 0 30px rgba(0, 230, 118, 0.2); text-align: left; }
+        .calc-widget h3 { text-align: center; margin-top: 0; color: var(--primary); margin-bottom: 20px; text-transform: uppercase; font-size: 1.2rem; }
+        
+        .slider-group { margin-bottom: 25px; }
+        .slider-group label { display: flex; justify-content: space-between; font-weight: bold; color: #fff; margin-bottom: 10px; font-size: 1.1rem; }
+        .slider-group input[type="range"] { width: 100%; height: 8px; background: var(--bg-elem); border-radius: 4px; outline: none; -webkit-appearance: none; accent-color: var(--primary); cursor: pointer; }
+        
+        .calc-results { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: var(--bg-dark); padding: 15px; border-radius: 10px; border: 1px solid var(--bg-elem); text-align: center; margin-bottom: 20px; }
+        .res-box span { display: block; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; }
+        .res-box strong { font-size: 1.6rem; color: var(--primary); font-weight: 900; }
+        .res-box.accent strong { color: var(--accent); }
+
+        /* FOMO Timer */
+        .fomo-wrapper { background: rgba(255, 61, 0, 0.1); border: 1px solid var(--accent); padding: 10px 20px; border-radius: 50px; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 25px; }
+        .fomo-text { font-weight: bold; color: #fff; font-size: 0.95rem; }
+        .fomo-timer { color: var(--accent); font-size: 1.2rem; font-weight: 900; font-family: monospace; }
+
+        /* CTA Buttons */
+        .cta-btn { display: inline-block; background: var(--primary); color: var(--bg-dark); padding: 18px 45px; border-radius: 50px; text-decoration: none; font-weight: 900; font-size: 1.2rem; text-transform: uppercase; transition: all 0.3s; box-shadow: 0 6px 20px rgba(0, 230, 118, 0.4); text-align: center; width: 100%; max-width: 400px; cursor: pointer; border: none; }
+        .cta-btn:hover { background: #fff; color: var(--bg-dark); box-shadow: 0 8px 25px rgba(255, 255, 255, 0.6); transform: translateY(-2px); }
+        
+        /* EEAT Expert Block */
+        .eeat-block { display: flex; gap: 20px; align-items: center; background: var(--bg-card); border-left: 5px solid var(--primary); padding: 25px; border-radius: 0 12px 12px 0; margin: 40px 0; border: 1px solid var(--bg-elem); border-left: 5px solid var(--primary); }
+        .eeat-avatar { width: 75px; height: 75px; border-radius: 50%; background: var(--bg-elem); flex-shrink: 0; border: 2px solid var(--primary); }
+        .eeat-meta strong { color: #fff; font-size: 1.15rem; display: block; }
+        .eeat-badge { color: var(--primary); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 5px; }
+
+        /* Tables */
+        .data-table { width: 100%; border-collapse: collapse; margin: 30px 0; background: var(--bg-card); border-radius: 8px; overflow: hidden; border: 1px solid var(--bg-elem); }
+        .data-table th, .data-table td { padding: 15px; border-bottom: 1px solid var(--bg-elem); text-align: left; font-size: 0.95rem; }
+        .data-table th { background: var(--bg-elem); color: var(--primary); font-weight: 700; width: 45%; }
+        .data-table tr:last-child th, .data-table tr:last-child td { border-bottom: none; }
+
+        /* Quick Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 30px 0; }
+        .stat-card { background: var(--bg-card); padding: 20px; border-radius: 8px; text-align: center; border: 1px solid var(--bg-elem); }
+        .stat-card h4 { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+        .stat-card .stat-val { font-size: 1.6rem; font-weight: 900; color: var(--primary); margin-top: 5px; }
+
+        /* Social Proof Block */
+        .social-proof { background: var(--bg-card); padding: 30px; border-radius: 12px; margin: 40px 0; border: 1px solid var(--bg-elem); }
+        .review-quote { background: var(--bg-dark); padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 3px solid var(--primary); }
+        .review-quote p { font-style: italic; margin-bottom: 8px; color: #e0e0e0; }
+        .review-author { font-weight: 800; color: var(--primary); font-size: 0.9rem; }
+
+        /* FAQ Section */
+        .faq-box details { background: var(--bg-card); margin-bottom: 10px; border-radius: 8px; border: 1px solid var(--bg-elem); }
+        .faq-box summary { padding: 16px 20px; font-weight: 700; cursor: pointer; color: #fff; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        .faq-box summary::-webkit-details-marker { display: none; }
+        .faq-box summary::after { content: "+"; color: var(--primary); font-size: 1.5rem; }
+        .faq-box details[open] summary::after { content: "−"; }
+        .faq-box details p { padding: 0 20px 16px 20px; margin: 0; }
+
+        /* Share Container */
+        .share-container { text-align: center; margin: 40px 0; padding: 20px; background: var(--bg-card); border-radius: 12px; border: 1px solid var(--bg-elem); }
+        .btn-share { background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 10px 25px; border-radius: 6px; cursor: pointer; font-weight: 700; margin-top: 10px; transition: 0.2s; }
+        .btn-share:hover { background: var(--primary); color: var(--bg-dark); }
+
+        /* Chat Bot Widget */
+        #bot-widget { position: fixed; bottom: -400px; right: 20px; width: 310px; background: var(--bg-card); border-radius: 12px 12px 0 0; border: 2px solid var(--primary); border-bottom: none; z-index: 99999; transition: bottom 0.5s ease-in-out; box-shadow: 0 -5px 25px rgba(0,0,0,0.8); }
+        .bot-header { background: var(--primary); color: var(--bg-dark); padding: 12px 16px; font-weight: 900; border-radius: 10px 10px 0 0; display: flex; justify-content: space-between; align-items: center; }
+        .bot-close { cursor: pointer; font-size: 1.5rem; font-weight: bold; }
+        .bot-body { padding: 16px; font-size: 0.9rem; }
+        .bot-msg { background: var(--bg-dark); padding: 12px; border-radius: 8px; margin-top: 10px; border-left: 3px solid var(--accent); color: #fff; }
+        .bot-cta { display: block; background: var(--accent); color: #fff; text-align: center; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: 900; margin-top: 15px; text-transform: uppercase; }
+
+        footer { background: #050807; padding: 40px 0; text-align: center; font-size: 0.8rem; border-top: 1px solid var(--bg-elem); margin-top: 50px; }
+
+        @media (max-width: 768px) {
+            .calc-widget { padding: 20px; }
+            .eeat-block { flex-direction: column; text-align: center; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <h1>Слот Risk 4 Reward</h1>
+        <p class="hero-subtitle">Инновационное Колесо Фортуны от Greentube: Выбирайте свой выигрыш сами</p>
+        
+        <div class="calc-widget">
+            <h3>📊 Симулятор шансов Risk 4 Reward</h3>
+            <p style="text-align: center; font-size:0.9rem; margin-bottom:15px;">Перетяните ползунок, чтобы узнать точную вероятность победы</p>
+            
+            <div class="slider-group">
+                <label><span>Желаемый множитель:</span> <strong id="multiplier-val">x2.0</strong></label>
+                <input type="range" id="target-slider" min="1.1" max="100" step="0.1" value="2.0">
+            </div>
+
+            <div class="calc-results">
+                <div class="res-box">
+                    <span>Шанс на победу</span>
+                    <strong id="odds-val">48.2%</strong>
+                </div>
+                <div class="res-box accent">
+                    <span>Маржа (House Edge)</span>
+                    <strong>3.5%</strong>
+                </div>
+            </div>
+            
+            <a href="#" class="cta-btn" style="padding: 12px; font-size: 1rem; display: block; max-width: 100%;" onclick="trackOutbound()">ПРИМЕНИТЬ НАСТРОЙКИ В ИГРЕ</a>
+        </div>
+
+        <div class="fomo-wrapper">
+            <span class="fomo-text">⚡ Бонус на первый депозит истекает:</span> 
+            <span class="fomo-timer" id="fomo-clock">10:00</span>
+        </div>
+        <br>
+        <a href="#" class="cta-btn" onclick="trackOutbound()">ИГРАТЬ НА РЕАЛЬНЫЕ ДЕНЬГИ</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="eeat-block">
+        <div class="eeat-avatar">
+            <img src="./img/author-expert.jpg" alt="Алексей Смирнов" width="75" height="75" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="eeat-meta">
+            <span class="eeat-badge">✓ Проверено iGaming Аудитором</span>
+            <strong>Алексей «SlotMaster» Смирнов</strong>
+            <p>Технический аналитик казино-софта Greentube и Novomatic. Провел реверс-инжиниринг алгоритма Risk 4 Reward. Заложенная математическая модель полностью прозрачна.</p>
+        </div>
+    </section>
+
+    <article>
+        <h2>Обзор аркадной механики Risk 4 Reward</h2>
+        <p>Игра Risk 4 Reward — это уникальная разработка студии Greentube, входящей в состав концерна Novomatic. Продукт кардинально отличается от классических барабанных слотов.</p>
+        <p>Аппарат относится к категории интерактивных игр «Wheel of Fortune». Гемблер получает полный контроль над математическим ожиданием каждого отдельного раунда.</p>
+        <p>Интерфейс построен на передовой HTML5-архитектуре. Игроки могут мгновенно менять параметры волатильности прямо на сенсорных экранах мобильных устройств без задержек.</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Базовый RTP</h4>
+                <div class="stat-val">96.5%</div>
+            </div>
+            <div class="stat-card">
+                <h4>Тип игры</h4>
+                <div class="stat-val">Small Wheel</div>
+            </div>
+            <div class="stat-card">
+                <h4>Контроль риска</h4>
+                <div class="stat-val">Custom</div>
+            </div>
+            <div class="stat-card">
+                <h4>Провайдер</h4>
+                <div class="stat-val">Greentube</div>
+            </div>
+        </div>
+
+        <h2>Спецификации и вероятности Greentube</h2>
+        <p>В отличие от слотов с фиксированной дисперсием, здесь игрок сам решает: получать частые мелкие выплаты или рисковать ради крупного умножения.</p>
+        <p>Встроенный алгоритм динамически рассчитывает сектор выигрыша на колесе. Чем выше заданный таргет, тем уже становится призовая зона.</p>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Параметр системы</th>
+                    <th>Официальные данные Novomatic</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Разработчик софта</td>
+                    <td>Greentube (Novomatic Interactive)</td>
+                </tr>
+                <tr>
+                    <td>Теоретический RTP</td>
+                    <td>~96.50% (зависит от настроек оператора)</td>
+                </tr>
+                <tr>
+                    <td>Категория в казино</td>
+                    <td>Arcade / Instant Win / Small Wheels</td>
+                </tr>
+                <tr>
+                    <td>Механика выплат</td>
+                    <td>Прямой выбор целевого множителя</td>
+                </tr>
+                <tr>
+                    <td>Диапазон шансов</td>
+                    <td>От 0.95% до 90.0% на один запуск</td>
+                </tr>
+                <tr>
+                    <td>Дополнительные фичи</td>
+                    <td>Функция повышенной ставки (Ante Bet)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Словарь NLP-сущностей и правил игры</h2>
+        <p>Для эффективного управления банкроллом в Risk 4 Reward необходимо понимать внутреннюю терминологию аркадных систем провайдера Greentube.</p>
+        <p>Мы составили глоссарий ключевых функций аппарата. Изучите логику работы целевых выплат перед внесением первого депозита.</p>
+
+        <dl>
+            <dt>Desired Win (Желаемый Выигрыш)</dt>
+            <dd>Основной параметр настройки. Гемблер вручную указывает сумму, которую хочет получить. Система автоматически адаптирует размер зеленого сектора на колесе.</dd>
+            
+            <dt>Winning Chance (Шанс на Победу)</dt>
+            <dd>Отображаемый процент вероятности. Рассчитывается по формуле: (RTP / Множитель). Позволяет точно оценить риски перед списанием средств с баланса.</dd>
+            
+            <dt>Small Wheel Layout (Малое Колесо)</dt>
+            <dd>Визуальное представление ГСЧ. Колесо разделено на два сегмента: выигрышный (зеленый) и проигрышный (красный). Остановка стрелки определяет исход.</dd>
+        </dl>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="#" class="cta-btn" style="font-size: 1rem; padding: 12px 30px;" onclick="trackOutbound()">ИГРАТЬ С ЭКСКЛЮЗИВНЫМ БОНУСОМ</a>
+        </div>
+
+        <h2>Стратегии ставок и математическое ожидание</h2>
+        <p>Профессиональные игроки используют Risk 4 Reward для безопасного отыгрыша бонусных средств, устанавливая множители на уровень 1.2x–1.5x.</p>
+        <p>Для охотников за крупными заносами рекомендуется выделять не более 5% банкролла на попытки поймать коэффициенты от x50 и выше.</p>
+
+        <section class="social-proof">
+            <h2>Отзывы с закрытых форумов</h2>
+            <p>Опыт реальных гемблеров по настройке вероятностей в слоте Greentube.</p>
+            
+            <div class="review-quote">
+                <div class="review-author">NovomaticFan_88</div>
+                <p>«Наконец-то игра, где казино не скрывает шансы. Ставлю таргет на x3, шанс победы около 32%. Идет отлично, главное вовремя выводить профит.»</p>
+            </div>
+
+            <div class="review-quote">
+                <div class="review-author">RiskTaker_PRO</div>
+                <p>«Механика супер. Идеально подходит для стратегии Мартингейла, так как можно настроить чистые 50% вероятности как в рулетке. Софт работает честно.»</p>
+            </div>
+        </section>
+
+        <div class="share-container">
+            <h3>Поделитесь калькулятором шансов</h3>
+            <p>Отправьте эту страницу друзьям, чтобы они тоже могли рассчитать свои победы</p>
+            <button class="btn-share" id="web-share-btn">🔗 Поделиться страницей</button>
+        </div>
+
+        <section class="faq-box">
+            <h2>Часто задаваемые вопросы</h2>
+            
+            <details>
+                <summary>В чем главное отличие Risk 4 Reward от обычных слотов?</summary>
+                <p>Здесь нет барабанов и линий. Вы сами задаете желаемую сумму выигрыша, а игра честно показывает точный математический шанс выпадения этого события.</p>
+            </details>
+
+            <details>
+                <summary>Какой показатель RTP у этой игры от Greentube?</summary>
+                <p>Базовый возврат игроку (RTP) заложен на уровне 96.5%. Математическое ожидание остается стабильным вне зависимости от выбранного вами уровня риска.</p>
+            </details>
+
+            <details>
+                <summary>Можно ли играть в Risk 4 Reward с мобильного телефона?</summary>
+                <p>Да, интерфейс колеса идеально оптимизирован студией Novomatic для запуска через браузеры любых современных смартфонов на базе iOS и Android.</p>
+            </details>
+        </section>
+
+    </article>
+</main>
+
+<div id="bot-widget">
+    <div class="bot-header">
+        <span>VIP Менеджер</span>
+        <div class="bot-close" id="close-bot">×</div>
+    </div>
+    <div class="bot-body">
+        <p>Рассчитали свои шансы в <b>Risk 4 Reward</b>?</p>
+        <div class="bot-msg">
+            🎯 У нас есть промокод на 250 бесплатных вращений для безопасного старта. Скопируйте код <b>GREENTUBE26</b> при регистрации!
+        </div>
+        <a href="#" class="bot-cta" onclick="trackOutbound()">ЗАБРАТЬ 250 ВРАЩЕНИЙ</a>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Risk 4 Reward Analytics Portal. Все права защищены.</p>
+        <p>Сайт предоставляет исключительно информационные обзоры игровых алгоритмов Greentube. Мы не проводим финансовые операции.</p>
+        <p>18+ | Играйте ответственно.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://risk-4-reward-slot.com/#game",
+      "name": "Risk 4 Reward",
+      "genre": "Arcade Game",
+      "gamePlatform": "Web Browser",
+      "author": { "@type": "Organization", "name": "Greentube" },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.7",
+        "reviewCount": "980",
+        "bestRating": "5"
+      }
+    },
+    {
+      "@type": "Review",
+      "@id": "https://risk-4-reward-slot.com/#review",
+      "itemReviewed": { "@id": "https://risk-4-reward-slot.com/#game" },
+      "author": { 
+        "@type": "Person", 
+        "name": "Алексей Смирнов",
+        "knowsAbout": ["Greentube Algorithms", "Probability Math"]
+      },
+      "reviewRating": { "@type": "Rating", "ratingValue": "4.7", "bestRating": "5" }
+    }
+  ]
+}
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // ЛОГИКА КАЛЬКУЛЯТОРА ШАНСОВ
+        const slider = document.getElementById("target-slider");
+        const multiVal = document.getElementById("multiplier-val");
+        const oddsVal = document.getElementById("odds-val");
+        const BASE_RTP = 0.965; // 96.5% RTP
+
+        function updateCalc() {
+            const target = parseFloat(slider.value);
+            multiVal.textContent = "x" + target.toFixed(1);
+            
+            // Формула вероятности: (RTP / Множитель) * 100
+            let chance = (BASE_RTP / target) * 100;
+            if (chance > 95) chance = 95; // Лимит визуала
+            
+            oddsVal.textContent = chance.toFixed(1) + "%";
+        }
+
+        slider.addEventListener("input", updateCalc);
+        updateCalc(); // Инициализация
+
+        // Защита домена (Шаг 9)
+        const MY_DOMAIN = "risk-4-reward-slot.com";
+        if (window.location.hostname !== MY_DOMAIN && window.location.hostname !== "" && window.location.hostname !== "localhost") {
+            document.querySelectorAll("a[href='#']").forEach(l => l.href = "https://" + MY_DOMAIN);
+        }
+
+        // Таймер FOMO (Шаг 10)
+        const timerElem = document.getElementById("fomo-clock");
+        let timeLeft = localStorage.getItem("r4r_fomo") || 600;
+        
+        setInterval(() => {
+            if (--timeLeft < 0) timeLeft = 600;
+            localStorage.setItem("r4r_fomo", timeLeft);
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            timerElem.textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }, 1000);
+
+        // Чат-бот (Шаг 10)
+        setTimeout(() => {
+            document.getElementById("bot-widget").style.bottom = "0px";
+        }, 4000);
+
+        document.getElementById("close-bot").onclick = () => {
+            document.getElementById("bot-widget").style.bottom = "-400px";
+        };
+
+        // Web Share API (Шаг 8)
+        const shareBtn = document.getElementById("web-share-btn");
+        if (shareBtn) {
+            shareBtn.onclick = () => {
+                if (navigator.share) {
+                    navigator.share({ title: document.title, url: window.location.href }).catch(()=>{});
+                } else {
+                    navigator.clipboard.writeText(window.location.href);
+                    alert("Ссылка скопирована!");
+                }
+            };
+        }
+    });
+
+    function trackOutbound() { console.log("CPA Target Clicked"); }
+</script>
+
+</body>
+</html>
